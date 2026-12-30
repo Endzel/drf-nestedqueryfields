@@ -26,7 +26,7 @@ with open("README.rst") as f:
 
 setup(
     name="drf-nestedqueryfields",
-    version="1.0.1",
+    version="1.1.0",
     description="Serialize API fields on demand to various levels of depth",
     long_description=long_description,
     long_description_content_type="text/x-rst",
