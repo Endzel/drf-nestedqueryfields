@@ -60,7 +60,7 @@ Fields are specified in the query and separated by points determining a given de
         }
     }
 
-**Supported Django versions**: 4.2 - 6.0+.  Check the `CI matrix <https://github.com/Endzel/drf-nestedqueryfields/blob/main/.github/workflows/main.yml/>`_ for details.
+**Supported Django versions**: 4.2 - 6.1+.  Check the `CI matrix <https://github.com/Endzel/drf-nestedqueryfields/blob/main/.github/workflows/main.yml/>`_ for details.
 
 Documentation is hosted on `Read The Docs <http://drf-nestedqueryfields.readthedocs.io/>`_.
 
