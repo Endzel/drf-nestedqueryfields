@@ -16,13 +16,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `pypa/gh-action-pypi-publish` 1.14.3, which fixes
   [GHSA-5xjx-3w67-w9x9](https://github.com/pypa/gh-action-pypi-publish/security/advisories/GHSA-5xjx-3w67-w9x9).
 
-## [Unreleased]
-
-### Security
-- Updated the pinned GitHub Actions to their latest releases, including
-  `pypa/gh-action-pypi-publish` 1.14.3, which fixes
-  [GHSA-5xjx-3w67-w9x9](https://github.com/pypa/gh-action-pypi-publish/security/advisories/GHSA-5xjx-3w67-w9x9).
-
 ## [1.0.1] - 2026-05-20
 
 ### Fixed
