@@ -5,6 +5,24 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- Declare support for Django 6.1, and add the missing Django 5.2 classifier.
+- CI now tests Django 6.0 explicitly, since "latest" has moved on to 6.1.
+
+### Security
+- Updated all pinned GitHub Actions to their latest releases. This includes
+  `pypa/gh-action-pypi-publish` 1.14.3, which fixes
+  [GHSA-5xjx-3w67-w9x9](https://github.com/pypa/gh-action-pypi-publish/security/advisories/GHSA-5xjx-3w67-w9x9).
+
+## [Unreleased]
+
+### Security
+- Updated the pinned GitHub Actions to their latest releases, including
+  `pypa/gh-action-pypi-publish` 1.14.3, which fixes
+  [GHSA-5xjx-3w67-w9x9](https://github.com/pypa/gh-action-pypi-publish/security/advisories/GHSA-5xjx-3w67-w9x9).
+
 ## [1.0.1] - 2026-05-20
 
 ### Fixed
