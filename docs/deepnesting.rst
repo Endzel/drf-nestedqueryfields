@@ -3,7 +3,9 @@ Deep Nesting Guide
 
 This guide demonstrates the deep nesting capabilities of
 ``drf-nestedqueryfields``. There is no fixed limit on nesting depth — the
-filter is applied recursively to every nested serializer.
+filter is applied recursively to every nested serializer, whether it is a
+``ModelSerializer`` or a plain ``Serializer``. For lists (``many=True``) it is
+applied to each item.
 
 Examples by Depth Level
 -----------------------
@@ -64,6 +66,20 @@ Level 5: Four Levels Deep
    GET /cities/?fields=name,province.region.country.continent.name&fields!=province.id
 
 When ``fields`` and ``fields!`` both reference the same name, exclude wins.
+
+Overlapping Paths
+~~~~~~~~~~~~~~~~~
+
+When a request names both a field and something nested inside it, the broader
+path wins:
+
+.. code-block:: bash
+
+   # Same as ?fields=province
+   GET /cities/?fields=province,province.name
+
+   # Same as ?fields!=province
+   GET /cities/?fields!=province,province.name
 
 Beyond: Unknown or Non-existent Paths
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -137,6 +153,10 @@ The deep-nesting behaviour is exercised by:
   specifications, large numbers of bogus fields.
 - ``tests/test_userfields_with_nested_modelserializers.py`` — original
   single-level suite plus added second-level cases.
+- ``tests/test_nested_serializer_types.py`` — nested lists (``many=True``)
+  and plain ``Serializer`` classes.
+- ``tests/test_overlapping_paths.py`` — requests naming both a field and
+  something nested inside it.
 
 Running the Tests
 -----------------

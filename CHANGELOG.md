@@ -5,7 +5,19 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.1.0] - Unreleased
+
+### Fixed
+- Nested filtering now works inside lists (`many=True`) and plain
+  `Serializer` classes. Previously only a single nested `ModelSerializer` was
+  filtered, so `?fields=items.name` returned every field of each item.
+  **Requests that already use such paths will now get the filtered response.**
+- Requests naming both a field and something nested inside it, such as
+  `?fields!=province,province.name`, now always give the same result: the
+  broader path wins. Previously the result could differ between server
+  processes.
+- The FAQ now shows the setting names the package actually reads
+  (`DRF_NESTEDQUERYFIELDS_*`), and a delimiter that works unescaped in a URL.
 
 ### Added
 - Declare support for Django 6.1, and add the missing Django 5.2 classifier.
