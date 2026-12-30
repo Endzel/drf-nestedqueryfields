@@ -32,6 +32,6 @@ The Django settings module may also be used, for example:
 .. code-block:: python
 
     # in settings.py
-    DRF_QUERYFIELDS_INCLUDE_ARG_NAME = 'gimme'
-    DRF_QUERYFIELDS_EXCLUDE_ARG_NAME = 'omit'
-    DRF_QUERYFIELDS_DELIMITER = '+'
+    DRF_NESTEDQUERYFIELDS_INCLUDE_ARG_NAME = 'gimme'
+    DRF_NESTEDQUERYFIELDS_EXCLUDE_ARG_NAME = 'omit'
+    DRF_NESTEDQUERYFIELDS_DELIMITER = '|'

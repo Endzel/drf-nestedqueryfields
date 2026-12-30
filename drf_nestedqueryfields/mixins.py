@@ -83,6 +83,9 @@ class NestedQueryFieldsMixin(object):
                 'code': True
             }
         }
+
+        When paths overlap, the broader one wins: 'province' covers
+        'province.code'.
         """
         tree = {}
 
@@ -99,18 +102,16 @@ class NestedQueryFieldsMixin(object):
 
             current = tree
 
-            for i, part in enumerate(parts):
-                if i == len(parts) - 1:
-                    # Last part, mark as included
-                    current[part] = True
-                else:
-                    # Intermediate part, create nested dict if needed
-                    if part not in current:
-                        current[part] = {}
-                    elif current[part] is True:
-                        # Convert from leaf to branch
-                        current[part] = {}
-                    current = current[part]
+            for part in parts[:-1]:
+                current = current.setdefault(part, {})
+                if current is True:
+                    # Already covered by a broader path, e.g. 'province' when
+                    # parsing 'province.name'
+                    break
+            else:
+                # Replaces any narrower paths parsed before this one, so the
+                # result doesn't depend on the order of field_names
+                current[parts[-1]] = True
 
         return tree
 
@@ -140,7 +141,11 @@ class NestedQueryFieldsMixin(object):
 
         # Process nested serializers
         for field_name, field_obj in list(serializer.fields.items()):
-            if isinstance(field_obj, serializers.ModelSerializer):
+            # With many=True the fields belong to the list's child serializer
+            while isinstance(field_obj, serializers.ListSerializer):
+                field_obj = field_obj.child
+
+            if isinstance(field_obj, serializers.Serializer):
                 # Get nested include/exclude trees for this field
                 nested_include = (
                     include_tree.get(field_name, {}) if include_tree else {}
